@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe - Diferencia entre MQTT y WebSocket - UNEFA</title>
+    <link rel="stylesheet" href="Login.css">
+</head>
+<body>
+
+    <!-- ================= HOJA 1: PORTADA ================= -->
+    <div class="hoja portada">
+        <header class="encabezado">
+            <div class="logo-izq">
+                <img src="Logo-Unefa.png" alt="Escudo UNEFA">
+            </div>
+            <div class="texto-institucional">
+                <p>República Bolivariana de Venezuela</p>
+                <p>Ministerio del Poder Popular Para la Defensa</p>
+                <p>Universidad Nacional Experimental Politécnica de la</p>
+                <p>Fuerza Armada Nacional</p>
+                <p>UNEFA - Núcleo Guárico</p>
+                <p>Ingeniería de Sistemas - VIII Semestre</p>
+            </div>
+            <div class="logo-der">
+                <img src="Logo-Unefa.png" alt="Escudo UNEFA">
+            </div>
+        </header>
+
+        <main class="titulo-principal">
+            <h1>Diferencia entre<br>MQTT y WebSocket</h1>
+        </main>
+
+        <footer class="pie-portada">
+            <div class="columna-izquierda">
+                <strong>Profesor:</strong>
+                <p>Raul Blanco</p>
+            </div>
+            <div class="columna-derecha">
+                <strong>Bachiller:</strong>
+                <p>Michael González</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ================= HOJA 2: INTRODUCCIÓN Y CONTEXTO ================= -->
+    <div class="hoja contenido">
+        <h2>Introducción</h2>
+        <p>En el ámbito de las comunicaciones digitales y el Internet de las Cosas (IoT), existen diversos protocolos que permiten el intercambio de datos entre dispositivos. Dos de los más relevantes en la actualidad son MQTT (Message Queuing Telemetry Transport) y WebSocket. Aunque en ocasiones se les compara o incluso se utilizan de manera conjunta, responden a filosofías de diseño, arquitecturas y casos de uso fundamentalmente distintos.</p>
+        <p>MQTT es un protocolo de mensajería ligero basado en el patrón publicación/suscripción, diseñado originalmente para conectar dispositivos remotos con recursos limitados a través de redes de baja banda ancha o poco fiables [citation:6]. Por su parte, WebSocket es un protocolo de comunicación bidireccional y full-duplex que opera sobre una única conexión TCP, pensado principalmente para aplicaciones web que requieren interacción en tiempo real entre un navegador y un servidor [citation:3][citation:7].</p>
+        <p>Comprender sus diferencias es esencial para seleccionar la tecnología adecuada según los requisitos de latencia, fiabilidad, escalabilidad y tipo de dispositivo involucrado en un proyecto de software o de infraestructura IoT.</p>
+        <div class="numero-pagina">1</div>
+    </div>
+
+    <!-- ================= HOJA 3: ARQUITECTURA Y MODELO DE COMUNICACIÓN ================= -->
+    <div class="hoja contenido">
+        <h2>Arquitectura y Modelo de Comunicación</h2>
+        <p>La diferencia más profunda entre ambos protocolos radica en su arquitectura. MQTT implementa un modelo de publicación/suscripción (pub/sub) mediado por un componente central llamado Broker. Los clientes (dispositivos o aplicaciones) no se comunican directamente entre sí; en su lugar, publican mensajes en temas (topics) jerárquicos y se suscriben a los temas que les interesan. El Broker se encarga de recibir cada mensaje y distribuirlo a todos los clientes suscritos al tema correspondiente [citation:2][citation:6]. Este diseño permite una comunicación de uno a muchos y desacopla completamente a emisores y receptores.</p>
+        <p>WebSocket, en cambio, establece una conexión directa y persistente entre un cliente y un servidor. Una vez realizado el handshake inicial (que se asemeja a una petición HTTP para atravesar firewalls y proxies), la conexión se actualiza al protocolo WebSocket y ambas partes pueden enviar y recibir datos de forma simultánea en cualquier momento [citation:3][citation:7]. No existe un intermediario que enrute los mensajes por tema; la comunicación es punto a punto (uno a uno) entre el navegador y el servidor que mantiene la conexión.</p>
+        <div class="numero-pagina">2</div>
+    </div>
+
+    <!-- ================= HOJA 4: FIABILIDAD Y CALIDAD DE SERVICIO ================= -->
+    <div class="hoja contenido">
+        <h2>Fiabilidad y Calidad de Servicio (QoS)</h2>
+        <p>MQTT incorpora de forma nativa tres niveles de Calidad de Servicio (QoS) que permiten al desarrollador elegir el equilibrio entre fiabilidad y eficiencia. QoS 0 implica que el mensaje se envía una sola vez sin confirmación (mejor esfuerzo); QoS 1 garantiza que el mensaje llega al menos una vez, pudiendo haber duplicados; y QoS 2 asegura la entrega exactamente una vez, eliminando duplicados mediante un intercambio de paquetes de confirmación [citation:2][citation:15]. Además, el Broker puede retener mensajes para clientes desconectados, de modo que al reconectarse reciban las actualizaciones pendientes [citation:1].</p>
+        <p>WebSocket, por sí mismo, no define mecanismos de QoS ni de reenvío automático. Es un protocolo de transporte que garantiza la entrega ordenada de los bytes sobre TCP, pero no ofrece confirmaciones a nivel de aplicación ni gestión de colas para clientes ausentes [citation:1]. Cualquier garantía de entrega, orden o reintento debe ser implementada por la aplicación que utilice WebSocket. Esto lo hace más simple y ligero en cuanto a especificación, pero traslada la responsabilidad de la fiabilidad al desarrollador.</p>
+        <div class="numero-pagina">3</div>
+    </div>
+
+    <!-- ================= HOJA 5: CASOS DE USO Y RENDIMIENTO ================= -->
+    <div class="hoja contenido">
+        <h2>Casos de Uso y Rendimiento</h2>
+        <p>MQTT está optimizado para escenarios de IoT y Machine-to-Machine (M2M), donde los dispositivos suelen tener capacidades limitadas de CPU y memoria, y la red puede ser inestable o de bajo ancho de banda. Su bajo overhead (cabecera mínima de 2 bytes) y su modelo de comunicación asíncrona lo hacen ideal para sensores, actuadores y sistemas de telemetría [citation:1][citation:6]. Estudios comparativos en entornos de red local han demostrado que MQTT puede ofrecer latencias significativamente menores y menor jitter que WebSocket en la transmisión de datos de sensores en tiempo real [citation:14].</p>
+        <p>WebSocket, por su parte, brilla en aplicaciones web que requieren interactividad instantánea: chats en línea, notificaciones push, colaboración en tiempo real, juegos multijugador y paneles de control que se actualizan constantemente. Su conexión full-duplex elimina la necesidad de polling y permite una comunicación fluida entre el navegador y el servidor [citation:3][citation:9]. La elección entre uno u otro dependerá del contexto: MQTT para redes de dispositivos distribuidos y WebSocket para interacción directa con usuarios a través de la web.</p>
+        <div class="numero-pagina">4</div>
+    </div>
+
+    <!-- ================= HOJA 6: CONCLUSIÓN ================= -->
+    <div class="hoja contenido">
+        <h2>Conclusión</h2>
+        <p>MQTT y WebSocket no son protocolos mutuamente excluyentes ni uno es superior al otro de forma absoluta; responden a necesidades distintas. MQTT es un protocolo de mensajería de alto nivel diseñado para la eficiencia y la fiabilidad en entornos IoT, con un Broker central que gestiona la distribución de mensajes por temas y ofrece niveles de QoS. WebSocket es un protocolo de transporte bidireccional que proporciona un canal de comunicación persistente y de baja latencia entre un cliente y un servidor, ideal para aplicaciones web en tiempo real.</p>
+        <p>En la práctica, ambos pueden combinarse: es común utilizar MQTT sobre WebSocket para permitir que navegadores web actúen como clientes MQTT, aprovechando la capacidad de WebSocket para atravesar firewalls y la semántica de publicación/suscripción de MQTT [citation:1]. La decisión de implementación debe basarse en un análisis cuidadoso de los requisitos de arquitectura, los dispositivos involucrados y el tipo de comunicación que se desea establecer.</p>
+        <div class="numero-pagina">5</div>
+    </div>
+
+</body>
+</html>
